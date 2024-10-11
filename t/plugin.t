@@ -3,12 +3,13 @@ use warnings;
 
 use Test::More;
 use Test::Exception;
-use App::PerlDiver::Role::Plugin;
+use PerlDiver::Role::Plugin;
 
 {
     package MockPlugin;
     use Moose;
     with 'App::PerlDiver::Role::Plugin';
+my $plugin = PerlDiver::Role::Plugin->new;
 
     sub name { 'MockPlugin' }
     sub data { return { name => 'MockPlugin', value => 5 } }
@@ -19,6 +20,7 @@ use App::PerlDiver::Role::Plugin;
 my $plugin = MockPlugin->new;
 
 isa_ok($plugin, 'MockPlugin');
+isa_ok($plugin, 'PerlDiver::Role::Plugin');
 
 can_ok($plugin, qw(name data gather render));
 
