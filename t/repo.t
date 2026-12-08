@@ -24,12 +24,12 @@ isa_ok($repo, 'PerlDiver::Repo');
 # Tests for the clone method
 lives_ok { $repo->clone } 'clone method executes without error';
 
-# Tests for the unclone method
-lives_ok { $repo->unclone } 'unclone method executes without error';
-
 # Tests for the files method
 my $files = $repo->files;
 isa_ok($files, 'ARRAY', 'files method returns an array reference');
 ok(@$files > 0, 'files method returns non-empty array reference');
+
+# Tests for the unclone method
+lives_ok { $repo->unclone } 'unclone method executes without error';
 
 done_testing;

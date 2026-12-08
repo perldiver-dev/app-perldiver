@@ -2,7 +2,7 @@ package PerlDiver::Role::Plugin;
 
 use Moose::Role;
 
-requires qw(name data gather render);
+requires qw(name all_data gather render);
 
 has json => (
     is => 'ro',
