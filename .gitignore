@@ -1,1 +1,4 @@
 db/perldiver.conf
+.coveralls.yml
+.vscode/
+cover_db/

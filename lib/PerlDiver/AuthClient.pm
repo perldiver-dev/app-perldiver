@@ -15,6 +15,7 @@ class PerlDiver::AuthClient {
   method json { return $json }
 
   method get {
+    warn "PD::AuthClient::get(@_)\n";
     my $resp = $ua->get(@_);
 
     if ($resp->is_error) {
@@ -48,6 +49,7 @@ class PerlDiver::AuthClient {
     my $resp = $self->get("${base_url}check/$repo_owner/$repo_name?token=$token");
 
     die "Unauthorised\n" unless $resp->{authorised};
+    warn "Authorised\n";
 
     return 1;
   }

@@ -1,20 +1,22 @@
-<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>PerlDiver - davorg/app-perldiver</title>
+    <title>PerlDiver - davorg-cpan/array-compare</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
-    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   </head>
   <body>
-      <nav class="navbar navbar-expand-lg bg-primary">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
       <div class="container">
-        <a class="navbar-brand" href="#">PerlDiver</a>
+        <a class="navbar-brand" href="#" style="font-size: 3rem">
+          <img src="/img/Perl-Diver-Logo.png" alt="PerlDiver Logo" height="90" class="d-inline-block align-text-top">
+          davorg-cpan/array-compare
+        </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <!-- div class="collapse navbar-collapse" id="navbarSupportedContent">
           <ul class="navbar-nav me-auto mb-2 mb-lg-0">
             <li class="nav-item">
               <a class="nav-link active" aria-current="page" href="#">Home</a>
@@ -41,146 +43,115 @@
             <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
             <button class="btn btn-outline-success" type="submit">Search</button>
           </form>
-        </div>
+        </div -->
       </div>
     </nav>
-    <h1>PerlDiver - davorg/app-perldiver</h1>
-    <p><b>Run date: </b> 2023-05-30T16:04:11</p>
+    <div class="container mt-4">
+      <p><b>Most recent run:</b> 2024-10-25T13:46:58</p>
 
-    <nav>
-      <div class="nav nav-tabs" id="nav-tab" role="tablist">
-        <li class="nav-item">
-          <a class="nav-link active" id="countfiles" data-bs-toggle="tab"
-             data-bs-target="#countfiles" type="button" role="tab">CountFiles</a>
-        </li>
-      </div>
-    </nav>
-    <div class="tab-content" id="nav-tabContent">
-      <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab" tabindex="0">
-        <table class="table">
-          <thead>
-            <tr>
-              <th>Run date</th>
-              <th>Value</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>2023-05-29T16:01:06</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T16:03:49</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T16:06:32</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T16:07:50</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T16:11:45</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T16:27:52</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T16:31:39</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T16:32:57</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T16:33:35</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T16:34:07</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T16:34:42</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T16:37:00</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T17:48:48</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T17:58:32</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T17:59:35</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T18:00:03</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T18:00:19</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T18:01:12</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-29T18:01:42</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-30T15:11:23</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-30T15:11:51</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-30T15:12:41</td>
-              <td></td>
-            </tr>
-            <tr>
-              <td>2023-05-30T15:13:04</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-30T15:13:29</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-30T15:14:00</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-30T15:14:35</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-30T15:18:33</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-30T16:02:37</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>2023-05-30T16:04:11</td>
-              <td>11</td>
-            </tr>
+      <nav>
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="countfiles-tab" data-bs-toggle="tab"
+              data-bs-target="#countfiles-pane" type="button" aria-controls="countfiles-pane"
+              aria-selected="true" role="tab">CountFiles</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="podcoverage-tab" data-bs-toggle="tab"
+              data-bs-target="#podcoverage-pane" type="button" aria-controls="podcoverage-pane"
+              aria-selected="false" role="tab">PodCoverage</button>
+          </li>
+        </ul>
+      </nav>
+      <div class="tab-content" id="myTabContent">
+        <div class="tab-pane fade show active" id="countfiles-pane" role="tabpanel" aria-labelledby="countfiles-tab" tabindex="0">
+          <canvas id="chart-countfiles"></canvas>
+          <script>
+            document.addEventListener('DOMContentLoaded', function() {
+              var ctx = document.getElementById('chart-countfiles').getContext('2d');
+              var chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                  labels: [  '2024-10-25T12:58:17',  '2024-10-25T13:10:53',  '2024-10-25T13:12:07',  '2024-10-25T13:40:35',  '2024-10-25T13:46:58' ], 
+                  datasets: [{
+                    label: 'CountFiles Data',
+                    data: [  5,  5,  5,  5,  5 ],
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1,
+                    fill: false
+                  }]
+                },
+                options: {
+                  responsive: true,
+                  scales: {
+                    x: {
+                      display: true,
+                      title: {
+                        display: true,
+                        text: 'Date'
+                      }
+                    },
+                    y: {
+                      display: true,
+                      title: {
+                        display: true,
+                        text: 'Value'
+                      },
+                      ticks: {
+                        stepSize: 1
+                      }
+,
+                      min: 0,
+                      max: 8
+                    }
+                  }
+                }
+              });
+            });
+          </script>
+        </div>
+        <div class="tab-pane fade" id="podcoverage-pane" role="tabpanel" aria-labelledby="podcoverage-tab" tabindex="0">
+          <canvas id="chart-podcoverage"></canvas>
+          <script>
+            document.addEventListener('DOMContentLoaded', function() {
+              var ctx = document.getElementById('chart-podcoverage').getContext('2d');
+              var chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                  labels: [  '2024-10-25T12:58:17',  '2024-10-25T13:10:53',  '2024-10-25T13:12:07',  '2024-10-25T13:40:35',  '2024-10-25T13:46:58' ], 
+                  datasets: [{
+                    label: 'PodCoverage Data',
+                    data: [  20,  22,  24,  26,  32 ],
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1,
+                    fill: false
+                  }]
+                },
+                options: {
+                  responsive: true,
+                  scales: {
+                    x: {
+                      display: true,
+                      title: {
+                        display: true,
+                        text: 'Date'
+                      }
+                    },
+                    y: {
+                      display: true,
+                      title: {
+                        display: true,
+                        text: 'Value'
+                      },
+                      min: 0,
+                      max: 100
+                    }
+                  }
+                }
+              });
+            });
+          </script>
+        </div>
       </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>

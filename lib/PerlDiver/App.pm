@@ -8,7 +8,10 @@ our $VERSION = '0.0.1';
 use Moose;
 use Moose::Util::TypeConstraints;
 
-use Module::Pluggable instantiate => 'new';
+use Module::Pluggable
+  sub_name => 'get_plugins',
+  instantiate => 'new',
+  search_path => [ 'PerlDiver::Plugin' ];
 use Path::Tiny;
 use Template;
 use JSON;
@@ -44,11 +47,23 @@ has repo => (
   coerce => 1,
 );
 
-has token => (
+has key => (
   is => 'ro',
   isa => 'Str',
   required => 1,
 );
+
+has token => (
+  is => 'rw',
+  isa => 'Str',
+  required => 1,
+  lazy_build => 1,
+);
+
+sub _build_token {
+  my $self = shift;
+  return $self->auth_client->get_auth($self->repo->owner, $self->repo->name, $self->key);
+}
 
 has schema => (
   is => 'ro',
@@ -106,10 +121,32 @@ sub _build_config {
   return PerlDiver::Config->new_from_file;
 }
 
+has auth_client => (
+  is => 'ro',
+  isa => 'PerlDiver::AuthClient',
+  lazy_build => 1,
+);
+
+sub _build_auth_client {
+  my $self = shift;
+  return PerlDiver::AuthClient->new;
+}
+
+has plugins => (
+  is => 'ro',
+  isa => 'ArrayRef',
+  lazy_build => 1,
+);
+
+sub _build_plugins {
+  my $self = shift;
+  return [ $self->get_plugins ];
+}
+
 sub run {
   my $self = shift;
 
-  PerlDiver::AuthClient->new->check_auth(
+  $self->auth_client->check_auth(
     $self->repo->owner,
     $self->repo->name,
     $self->token,
@@ -120,8 +157,10 @@ sub run {
     owner => $self->repo->owner,
   });
 
+  die "No repo found in database.\n" unless $db_repo;
+
   my $run;
-  
+
   if ($self->do_gather) {
     $run = $db_repo->add_to_runs({});
     $run->discard_changes;
@@ -165,7 +204,9 @@ sub gather {
   }
 
   my %data;
-  for ($self->plugins) {
+  say "Looking for plugins";
+  for (@{ $self->plugins }) {
+    say "Found ", ref $_;
     if ($_->can('gather')) {
       say "[Gather] Running ", ref $_;
       my $data = $_->gather($run);
@@ -187,7 +228,7 @@ sub render {
 
   my @plugins;
   
-  for ($self->plugins) {
+  for (@{ $self->plugins }) {
     if ($_->can('render')) {
       say "[Render] Running ", ref $_;
       push @plugins, $_;

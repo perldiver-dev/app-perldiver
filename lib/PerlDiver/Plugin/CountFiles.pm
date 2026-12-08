@@ -33,7 +33,7 @@ sub render {
   return $data->{$self->name}{value};
 }
 
-sub data {
+sub all_data {
   my $self = shift;
   my ($repo) = @_;
 
@@ -60,4 +60,15 @@ sub plot {
   return;
 }
 
+sub chart_options {
+  return {
+    y => {
+      min => 0,
+      max => 8,
+      ticks => {
+        stepSize => 1,
+      }
+    }
+  }
+}
 1;

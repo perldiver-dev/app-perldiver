@@ -15,26 +15,30 @@ my ($gather, $render) = (1, 1);
 $gather = 0 if $opts{render_only};
 $render = 0 if $opts{gather_only};
 
-die "Usage: $0 repo_owner repo_name auth_token\n" unless @ARGV == 3;
+die "Usage: $0 repo_owner repo_name api_key\n" unless @ARGV == 3;
 
-my ($owner, $name, $token) = @ARGV;
+my ($owner, $name, $key) = @ARGV;
 
 my $sch = PerlDiver::Schema->get_schema;
 
+die "No schema\n" unless $sch;
+
 my $rs = $sch->resultset('Repo');
+
+die "No resultset\n" unless $rs;
 
 my ($repo) = $rs->search({
   owner => $owner,
   name  => $name,
 });
 
-die unless $repo;
+die "No repo\n" unless $repo;
 
 my $app = PerlDiver::App->new(
   repo => $repo->uri,
   gather => $gather,
   render => $render,
-  token  => $token,
+  key    => $key,
 );
 
 $app->run;
