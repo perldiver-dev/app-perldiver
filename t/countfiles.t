@@ -12,15 +12,11 @@ package MockRepo {
     return (
       MockRun->new({
         date => '2023-01-01',
-        run_files => {
-          count => sub { return 5; }
-        }
+        count => 5,
       }),
       MockRun->new({
         date => '2023-01-02',
-        run_files => {
-          count => sub { return 10; }
-        }
+        count => 10,
       }),
     )
   }
@@ -33,7 +29,7 @@ package MockRun {
     return MockRunFiles->new($_[0]->{stuff}{count});
   }
   sub data {
-    return '{"CountFiles" : { "name" :"CountFiles", "value" : 5 } }';
+    return '{"CountFiles" : { "value" : ' . $_[0]->{stuff}{count} . ' } }';
   }
 }
 
@@ -44,7 +40,7 @@ package MockRunFiles {
 
 isa_ok($plugin, 'PerlDiver::Plugin::CountFiles');
 
-can_ok($plugin, qw(gather render data plot));
+can_ok($plugin, qw(gather render all_data plot));
 
 # Tests for the gather method
 my $run = MockRun->new({ count => 5});
@@ -57,37 +53,21 @@ is($gather_result->{value}, 5, 'gather method returns correct value');
 my $render_result = $plugin->render($run);
 is($render_result, 5, 'render method returns correct value');
 
-# Tests for the data method
+# Tests for the all_data method
 my $repo = MockRepo->new;
 
-my $data_result = $plugin->data($repo);
+my $data_result = $plugin->all_data($repo);
 is_deeply($data_result, [
     { date => '2023-01-01', value => 5 },
     { date => '2023-01-02', value => 10 }
-], 'data method returns correct values');
+], 'all_data method returns correct values');
 
 # Tests for the plot method
-my $repo_plot = {
-    runs => [
-        {
-            date => '2023-01-01',
-            run_files => {
-                count => sub { return 5; }
-            }
-        },
-        {
-            date => '2023-01-02',
-            run_files => {
-                count => sub { return 10; }
-            }
-        }
-    ]
-};
 my $plot_output;
 {
     local *STDOUT;
     open STDOUT, '>', \$plot_output;
-    $plugin->plot($repo_plot);
+    $plugin->plot($repo);
 }
 like($plot_output, qr/2023-01-01 : 5/, 'plot method outputs correct value for first run');
 like($plot_output, qr/2023-01-02 : 10/, 'plot method outputs correct value for second run');

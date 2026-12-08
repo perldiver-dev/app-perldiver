@@ -4,7 +4,11 @@ use DBI;
 
 use_ok('PerlDiver::Schema');
 
-my $dbh = DBI->connect('dbi:SQLite:dbname=db/perldiver.db', '', '', { RaiseError => 1, PrintError => 0 });
+my $config = PerlDiver::Config->new(database => ':memory:', type => 'SQLite', user => '', pass => '');
+my $schema = PerlDiver::Schema->get_schema($config);
+isa_ok($schema, 'PerlDiver::Schema');
+
+my $dbh = $schema->storage->dbh;
 isa_ok($dbh, 'DBI::db');
 
 my $sql = do {
@@ -13,10 +17,7 @@ my $sql = do {
     <$fh>;
 };
 
-$dbh->do($_) for split /;/, $sql;
-
-my $schema = PerlDiver::Schema->get_schema();
-isa_ok($schema, 'PerlDiver::Schema');
+$dbh->do($_) for grep /\S/, split /;/, $sql;
 
 my $tables = $dbh->selectcol_arrayref('SELECT name FROM sqlite_master WHERE type="table"');
 my @expected_tables = qw(repo file run run_file);
