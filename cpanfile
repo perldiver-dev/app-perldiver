@@ -1,5 +1,7 @@
 requires 'Carp';
+requires 'DBD::SQLite';
 requires 'DBIx::Class';
+requires 'DateTime::Format::SQLite';
 requires 'Feature::Compat::Class';
 requires 'File::Find::Rule';
 requires 'File::Find::Rule::Perl';
@@ -14,6 +16,7 @@ requires 'Moose::Util::TypeConstraints';
 requires 'MooseX::MarkAsMethods';
 requires 'MooseX::NonMoose';
 requires 'Path::Tiny';
+requires 'Pod::Coverage';
 requires 'Template';
 requires 'Test::Exception';
 requires 'Test::LWP::UserAgent';
