@@ -1,6 +1,7 @@
 package PerlDiver::Role::Plugin;
 
 use Moose::Role;
+use JSON;
 
 requires qw(name all_data gather render);
 
